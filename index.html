@@ -1,0 +1,371 @@
+{ margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+font-family: 'Tajawal', sans-serif;
+background: var(--bg);
+color: var(--text);
+line-height: 1.8;
+overflow-x: hidden;
+}
+/* شريط التقدم */
+#progress-bar {
+position: fixed;
+top: 0;
+right: 0;
+height: 3px;
+width: 0%;
+background: linear-gradient(90deg, var(--ted-red), var(--gold));
+z-index: 9999;
+transition: width 0.1s ease;
+box-shadow: 0 0 10px var(--gold);
+}
+/* خلفية متحركة */
+.bg-grid {
+position: fixed;
+inset: 0;
+background-image:
+linear-gradient(rgba(201, 162, 39, 0.03) 1px, transparent 1px),
+linear-gradient(90deg, rgba(201, 162, 39, 0.03) 1px, transparent 1px);
+background-size: 60px 60px;
+pointer-events: none;
+z-index: 0;
+}
+.container {
+max-width: 1100px;
+margin: 0 auto;
+padding: 0 24px;
+position: relative;
+z-index: 1;
+}
+/* ===== الهيرو ===== */
+.hero {
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+text-align: center;
+position: relative;
+padding: 40px 24px;
+}
+.hero::before {
+content: '';
+position: absolute;
+width: 500px;
+height: 500px;
+background: radial-gradient(circle, rgba(230, 43, 30, 0.15), transparent 70%);
+border-radius: 50%;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+animation: pulse 4s ease-in-out infinite;
+}
+@keyframes pulse {
+0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+50% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+}
+.tedx-logo {
+font-family: 'Playfair Display', serif;
+font-size: clamp(3rem, 10vw, 7rem);
+font-weight: 900;
+letter-spacing: -2px;
+line-height: 1;
+margin-bottom: 16px;
+position: relative;
+}
+.tedx-logo .ted {
+color: var(--ted-red);
+text-shadow: 0 0 40px rgba(230, 43, 30, 0.5);
+}
+.tedx-logo .x {
+color: var(--text);
+}
+.tedx-logo .okadh {
+color: var(--gold);
+font-size: 0.55em;
+display: block;
+letter-spacing: 8px;
+margin-top: 8px;
+text-transform: uppercase;
+text-shadow: 0 0 30px rgba(201, 162, 39, 0.5);
+}
+.hero-tagline {
+font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+color: var(--gold-light);
+font-weight: 300;
+margin: 24px 0 12px;
+letter-spacing: 1px;
+}
+.hero-est {
+font-size: 0.85rem;
+color: var(--text-muted);
+letter-spacing: 4px;
+margin-bottom: 40px;
+direction: ltr;
+}
+.hero-badges {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+justify-content: center;
+margin-top: 20px;
+}
+.badge {
+padding: 8px 20px;
+border: 1px solid var(--border);
+border-radius: 50px;
+font-size: 0.85rem;
+background: rgba(201, 162, 39, 0.05);
+backdrop-filter: blur(10px);
+transition: all 0.3s ease;
+}
+.badge:hover {
+border-color: var(--gold);
+background: rgba(201, 162, 39, 0.15);
+transform: translateY(-2px);
+}
+.scroll-hint {
+position: absolute;
+bottom: 30px;
+left: 50%;
+transform: translateX(-50%);
+color: var(--text-muted);
+font-size: 0.8rem;
+animation: bounce 2s infinite;
+}
+@keyframes bounce {
+0%, 100% { transform: translateX(-50%) translateY(0); }
+50% { transform: translateX(-50%) translateY(10px); }
+}
+/* ===== الأقسام ===== */
+section {
+padding: 80px 0;
+position: relative;
+}
+.section-title {
+font-size: clamp(1.8rem, 4vw, 2.8rem);
+font-weight: 900;
+margin-bottom: 16px;
+position: relative;
+display: inline-block;
+}
+.section-title::after {
+content: '';
+position: absolute;
+bottom: -10px;
+right: 0;
+width: 60%;
+height: 3px;
+background: linear-gradient(90deg, var(--ted-red), var(--gold));
+border-radius: 2px;
+}
+.section-subtitle {
+color: var(--text-muted);
+font-size: 1.05rem;
+margin-bottom: 40px;
+margin-top: 20px;
+}
+/* بطاقات */
+.cards {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+gap: 20px;
+}
+.card {
+background: var(--bg-card);
+border: 1px solid var(--border);
+border-radius: 16px;
+padding: 28px;
+transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+position: relative;
+overflow: hidden;
+}
+.card::before {
+content: '';
+position: absolute;
+top: 0;
+right: 0;
+width: 100%;
+height: 3px;
+background: linear-gradient(90deg, var(--ted-red), var(--gold));
+transform: scaleX(0);
+transform-origin: right;
+transition: transform 0.4s ease;
+}
+.card:hover {
+transform: translateY(-6px);
+border-color: var(--gold);
+box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(201, 162, 39, 0.1);
+}
+.card:hover::before {
+transform: scaleX(1);
+}
+.card-icon {
+font-size: 2.2rem;
+margin-bottom: 16px;
+display: block;
+}
+.card h3 {
+font-size: 1.2rem;
+margin-bottom: 10px;
+color: var(--gold-light);
+}
+.card p {
+color: var(--text-muted);
+font-size: 0.95rem;
+}
+/* ===== الفريق ===== */
+.team-grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+gap: 16px;
+}
+.team-member {
+background: var(--bg-card-2);
+border: 1px solid var(--border);
+border-radius: 12px;
+padding: 20px 12px;
+text-align: center;
+transition: all 0.3s ease;
+cursor: default;
+}
+.team-member:hover {
+transform: translateY(-5px) scale(1.03);
+border-color: var(--ted-red);
+box-shadow: 0 10px 30px rgba(230, 43, 30, 0.2);
+}
+.team-member .avatar {
+width: 50px;
+height: 50px;
+border-radius: 50%;
+background: linear-gradient(135deg, var(--ted-red), var(--gold));
+margin: 0 auto 10px;
+display: flex;
+align-items: center;
+justify-content: center;
+font-weight: 900;
+font-size: 1.1rem;
+color: var(--bg);
+}
+.team-member .num {
+font-size: 0.75rem;
+color: var(--text-muted);
+letter-spacing: 2px;
+direction: ltr;
+}
+/* ===== التقنيات ===== */
+.tech-stack {
+display: flex;
+flex-wrap: wrap;
+gap: 12px;
+justify-content: center;
+margin-top: 20px;
+}
+.tech-chip {
+padding: 12px 24px;
+background: var(--bg-card);
+border: 1px solid var(--border);
+border-radius: 12px;
+font-weight: 500;
+transition: all 0.3s ease;
+display: flex;
+align-items: center;
+gap: 8px;
+direction: ltr;
+}
+.tech-chip:hover {
+border-color: var(--gold);
+background: rgba(201, 162, 39, 0.1);
+transform: translateY(-3px);
+box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+.tech-chip .dot {
+width: 8px;
+height: 8px;
+border-radius: 50%;
+background: var(--gold);
+box-shadow: 0 0 8px var(--gold);
+}
+/* ===== الخطوات ===== */
+.steps {
+position: relative;
+padding-right: 30px;
+}
+.steps::before {
+content: '';
+position: absolute;
+right: 8px;
+top: 0;
+bottom: 0;
+width: 2px;
+background: linear-gradient(180deg, var(--ted-red), var(--gold), transparent);
+}
+.step {
+position: relative;
+margin-bottom: 32px;
+padding-right: 24px;
+}
+.step::before {
+content: '';
+position: absolute;
+right: -26px;
+top: 8px;
+width: 14px;
+height: 14px;
+border-radius: 50%;
+background: var(--bg);
+border: 3px solid var(--gold);
+box-shadow: 0 0 12px var(--gold);
+}
+.step h4 {
+color: var(--gold-light);
+font-size: 1.1rem;
+margin-bottom: 6px;
+}
+.step p {
+color: var(--text-muted);
+font-size: 0.95rem;
+}
+/* ===== الفوتر ===== */
+footer {
+text-align: center;
+padding: 60px 24px 40px;
+border-top: 1px solid var(--border);
+margin-top: 40px;
+}
+footer .footer-logo {
+font-family: 'Playfair Display', serif;
+font-size: 1.5rem;
+font-weight: 900;
+margin-bottom: 12px;
+direction: ltr;
+}
+footer .footer-logo .ted { color: var(--ted-red); }
+footer .footer-logo .x { color: var(--text); }
+footer .footer-logo .okadh { color: var(--gold); }
+footer p {
+color: var(--text-muted);
+font-size: 0.9rem;
+}
+footer a {
+color: var(--gold);
+text-decoration: none;
+transition: color 0.3s;
+}
+footer a:hover { color: var(--gold-light); }
+/* Reveal animation */
+.reveal {
+opacity: 0;
+transform: translateY(30px);
+transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+opacity: 1;
+transform: translateY(0);
+}
+@media (max-width: 600px) {
+.team-grid { grid-template-columns: repeat(3, 1fr); }
+.team-member { padding: 14px 8px; }
+.team-member .avatar { width: 40px; height: 40px; font-size: 0.9rem; }
+}
+</style>
